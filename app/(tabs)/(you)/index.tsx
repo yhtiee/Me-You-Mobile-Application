@@ -95,7 +95,7 @@ export default function You() {
           </Text>
         </View>
         <Button
-          label={isPremium ? 'Manage' : 'Upgrade · $1'}
+          label={isPremium ? 'Manage' : 'Upgrade'}
           variant={isPremium ? 'secondary' : 'premium'}
           full
           onPress={() => router.push(isPremium ? '/settings' : '/paywall')}

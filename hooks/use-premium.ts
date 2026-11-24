@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 
 import { useAuth } from '@/components/providers/auth-provider';
-import { useCouple } from '@/components/providers/couple-provider';
 import { useAsyncData } from '@/hooks/use-async-data';
 import { fetchIsPremium } from '@/lib/entitlement';
 
@@ -20,19 +19,16 @@ const PREMIUM_TABLES = ['profiles'] as const;
  * slot outside Home would have shown live ads to couples who pay to remove
  * them.
  *
- * `upgrade` is still the mock, because there is no billing yet (StoreKit 2 and
- * Play Billing are not integrated). Deliberately, calling it no longer changes
- * `isPremium`: a pretend purchase must not hide real ads. When billing lands,
- * the purchase writes `profiles.is_premium` server-side and this hook picks it
- * up through the realtime subscription with no change here.
+ * Purchases happen on the paywall through `lib/purchases.ts`; the server then
+ * writes `profiles.is_premium`, and this hook picks it up through the realtime
+ * subscription on `profiles`. Nothing here can make someone premium.
  */
 export function usePremium() {
   const { user } = useAuth();
-  const { upgrade } = useCouple();
 
   const load = useCallback(async () => fetchIsPremium(), []);
 
-  const { data, loading } = useAsyncData(user ? load : null, PREMIUM_TABLES);
+  const { data, loading, refetch } = useAsyncData(user ? load : null, PREMIUM_TABLES);
 
   /*
    * Unknown is not the same as premium. While the first read is in flight
@@ -49,8 +45,7 @@ export function usePremium() {
     loading,
     /** Free tier shows ads; premium never does. */
     showAds: !isPremium,
-    priceLabel: '$1.00',
-    periodLabel: 'per month',
-    upgrade,
+    /** Re-reads the entitlement, e.g. straight after a purchase. */
+    reload: refetch,
   };
 }

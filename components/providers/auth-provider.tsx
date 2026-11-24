@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import { deleteAccountOnServer, leaveHubOnServer, type AccountActionResult } from '@/lib/account';
 import { clearAll as clearLocalReminders } from '@/lib/notifications';
 import { confirmPasswordReset, type ResetField } from '@/lib/password-reset';
+import { forgetPurchaser, identifyPurchaser } from '@/lib/purchases';
 import { registerForPush, unregisterForPush } from '@/lib/push';
 import { supabase } from '@/lib/supabase';
 
@@ -204,6 +205,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
        * `updated_at`.
        */
       if (nextSession?.user) void registerForPush(nextSession.user.id);
+
+      /*
+       * Tie billing to this account, so a purchase reaches the right profile.
+       * Same reasoning as push: fire-and-forget, repeat-safe, and silent when
+       * billing isn't available (Expo Go, no API key).
+       */
+      if (nextSession?.user) void identifyPurchaser(nextSession.user.id);
     });
 
     return () => {
@@ -314,6 +322,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
      * `signOut()` immediately after would race it.
      */
     await unregisterForPush();
+    await forgetPurchaser();
 
     await supabase.auth.signOut();
     setPairing('unknown');
@@ -334,6 +343,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
      * a deleted user, which fails and would leave the stored session behind.
      */
     await clearLocalReminders().catch(() => {});
+    await forgetPurchaser();
     await supabase.auth.signOut({ scope: 'local' });
     setPairing('unknown');
     setCoupleId(null);

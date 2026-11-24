@@ -93,7 +93,7 @@ export default function LimitDialog() {
       actions={
         <>
           <Button
-            label="See Premium · $1"
+            label="See Premium"
             variant="premium"
             full
             onPress={() => {

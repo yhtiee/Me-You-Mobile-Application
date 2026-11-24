@@ -33,6 +33,7 @@
 import { createClient, type SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 
 import { accountDeletedEmail, sendEmail } from '../_shared/email.ts';
+import { deleteRevenueCatCustomer } from '../_shared/premium.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -171,6 +172,10 @@ Deno.serve(async (req) => {
       coachFiles,
       galleryFiles,
     });
+
+    // Purchase history held by RevenueCat. Doesn't cancel billing — the
+    // delete screen tells subscribers to cancel in the store first.
+    await deleteRevenueCatCustomer(uid);
 
     if (accountEmail) {
       await sendEmail({

@@ -60,6 +60,22 @@ Secrets: `RESEND_API_KEY` (required). Optional: `EMAIL_FROM` (default
 `RESET_CODE_SECRET` (HMAC key for stored codes; defaults to the service role
 key). `0031_email.sql` must be applied first.
 
+### Subscriptions (RevenueCat)
+
+Premium is per person: `profiles.is_premium` / `premium_until`, which only the
+service role can write (0029). Two functions write it, both through
+`functions/_shared/premium.ts`, which re-reads the customer from RevenueCat's
+REST API rather than trusting the event:
+
+| Function | Called by |
+|----------|-----------|
+| `revenuecat-webhook` | RevenueCat, on every subscription event (`verify_jwt = false`, shared-secret auth) |
+| `sync-premium` | The app, straight after a purchase or restore |
+
+Secrets: `REVENUECAT_SECRET_KEY` (v1 secret key, `sk_…`) and
+`REVENUECAT_WEBHOOK_SECRET` (any long random string, also entered in
+RevenueCat as the webhook's Authorization header). Entitlement id: `premium`.
+
 ```bash
 npx supabase db push --remote
 npx supabase secrets set RESEND_API_KEY=re_your_key

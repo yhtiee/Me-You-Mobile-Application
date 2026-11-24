@@ -10,8 +10,10 @@ import { TogetherEditor } from '@/components/home/together-editor';
 import { Text } from '@/components/ui/text';
 import { useAds } from '@/components/providers/ads-provider';
 import { useAuth } from '@/components/providers/auth-provider';
+import { useToast } from '@/components/providers/toast-provider';
 import { useNotificationPrefs } from '@/hooks/use-notification-prefs';
 import { usePremium } from '@/hooks/use-premium';
+import { openManageSubscription, restorePremium } from '@/lib/purchases';
 import { useTheme } from '@/components/providers/theme-provider';
 import { legalLinks } from '@/constants/links';
 import { palette, space } from '@/constants/tokens';
@@ -20,7 +22,18 @@ import { palette, space } from '@/constants/tokens';
 export default function Settings() {
   const theme = useTheme();
   const { signOut } = useAuth();
-  const { isPremium } = usePremium();
+  const { isPremium, reload: reloadPremium } = usePremium();
+  const toast = useToast();
+
+  const restore = async () => {
+    const result = await restorePremium();
+    if (result.status === 'restored') {
+      reloadPremium();
+      toast.success('Premium restored.');
+    } else {
+      toast.show(result.message);
+    }
+  };
   const { prefs, toggle } = useNotificationPrefs();
   const { privacyOptionsRequired, openPrivacyOptions } = useAds();
 
@@ -70,12 +83,14 @@ export default function Settings() {
           Subscription
         </Text>
         <Card padded={false} style={{ paddingHorizontal: space.lg }}>
-          <ListRow label="Plan" value={isPremium ? 'Premium · $1/mo' : 'Free'} />
+          <ListRow label="Plan" value={isPremium ? 'Premium' : 'Free'} />
+          {/* Cancelling and changing payment happen in the store, not here —
+              Google Play requires that path to be one tap away. */}
           <ListRow
-            label={isPremium ? 'Manage billing' : 'Upgrade to Premium'}
-            onPress={() => router.push('/paywall')}
+            label={isPremium ? 'Manage subscription' : 'Upgrade to Premium'}
+            onPress={() => (isPremium ? void openManageSubscription() : router.push('/paywall'))}
           />
-          <ListRow label="Restore purchases" onPress={() => {}} last />
+          <ListRow label="Restore purchases" onPress={() => void restore()} last />
         </Card>
       </View>
 

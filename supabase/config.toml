@@ -57,3 +57,12 @@ verify_jwt = true
 [functions.submit-feedback]
 # The report is filed as the session's user.
 verify_jwt = true
+
+[functions.revenuecat-webhook]
+# Off: RevenueCat has no Supabase session. Authenticated instead by the shared
+# REVENUECAT_WEBHOOK_SECRET, which RevenueCat sends as the Authorization header.
+verify_jwt = false
+
+[functions.sync-premium]
+# Syncs the session's own subscription and nobody else's.
+verify_jwt = true
