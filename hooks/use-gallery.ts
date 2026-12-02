@@ -87,7 +87,7 @@ export function useGallery() {
 
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      toast.error('Me&u needs access to your photos to add memories.');
+      toast.error('Closerly needs access to your photos to add memories.');
       return;
     }
 

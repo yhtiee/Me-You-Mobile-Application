@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="866" viewBox="0 0 130 110">
+  <defs><linearGradient id="duo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D63C58"/><stop offset="1" stop-color="#6E5AC8"/></linearGradient>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="110">
+      <rect width="130" height="110" fill="#fff"/>
+      <path d="M50 89C24 72 6 56 6 35C6 20 17 9 30.5 9C39.5 9 46 14 50 21C54 14 60.5 9 69.5 9C83 9 94 20 94 35C94 56 76 72 50 89Z" transform="translate(56 4) rotate(-10 50 50) scale(0.76)" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)"><path d="M50 89C24 72 6 56 6 35C6 20 17 9 30.5 9C39.5 9 46 14 50 21C54 14 60.5 9 69.5 9C83 9 94 20 94 35C94 56 76 72 50 89Z" transform="translate(0 24) rotate(12 50 50) scale(0.72)" fill="#D63C58" fill-opacity="0.55"/></g>
+  <path d="M50 89C24 72 6 56 6 35C6 20 17 9 30.5 9C39.5 9 46 14 50 21C54 14 60.5 9 69.5 9C83 9 94 20 94 35C94 56 76 72 50 89Z" transform="translate(56 4) rotate(-10 50 50) scale(0.76)" fill="url(#duo)"/>
+</svg>

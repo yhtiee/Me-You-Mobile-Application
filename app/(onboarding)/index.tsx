@@ -25,12 +25,10 @@ const HOLD_MS = 2000;
 /**
  * Brand intro — the first thing on a cold start, ahead of the walkthrough.
  *
- * The logo is already the wordmark, heart and all, so there is deliberately no
- * "Me&u" set in type underneath it: that would render the name twice.
- *
- * The box is tall because the asset is mostly glow. The lettering occupies
- * roughly 9% of a 1024x1536 canvas, so a modest box would shrink the words to
- * nothing while the halo did all the work.
+ * The logo is already the full lockup, hearts over the "Closerly" wordmark, so
+ * there is deliberately no name set in type underneath it: that would render
+ * it twice. The asset is 4:3 with transparent margins, which leaves room for
+ * the tagline's negative top margin to tuck in without touching the lettering.
  */
 export default function Intro() {
   const theme = useTheme();
@@ -93,9 +91,9 @@ export default function Intro() {
 
       <AnimatedImage
         source={require('@/assets/images/logo.png')}
-        style={[{ width: '100%', height: 420 }, logoStyle]}
+        style={[{ width: '84%', height: 300 }, logoStyle]}
         contentFit="contain"
-        accessibilityLabel="Me&u"
+        accessibilityLabel="Closerly"
         accessibilityIgnoresInvertColors
       />
 

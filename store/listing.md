@@ -13,16 +13,23 @@ metadata policy prohibits.
 
 ---
 
-## App name (30 characters max)
+## App name (30 characters max) — 26
 
 ```
-Me&u: Couples Check-in & Play
+Closerly: Couples Check-in
 ```
+
+"Closerly: Couples Check-in & Play" would be 33, over the limit.
+
+### Alternatives
+
+- `Closerly: Check-ins for Two` (27)
+- `Closerly – Couples App` (22)
 
 ## Short description (80 characters max) — 78
 
 ```
-One shared app for two: daily check-ins, playful games and the little details.
+Grow closer every day: shared check-ins, playful games and the little details.
 ```
 
 ### Alternatives
@@ -30,10 +37,10 @@ One shared app for two: daily check-ins, playful games and the little details.
 - `Check in daily, settle the small stuff, and remember what matters. For two.` (75)
 - `A private space for two: check-ins, games, shared plans and a daily streak.` (75)
 
-## Full description (4,000 characters max) — 2,376
+## Full description (4,000 characters max) — 2,393
 
 ```
-Me&u is a shared space for two people. One hub, two phones, and the small habits that keep you close.
+Closerly is a shared space for two people. One hub, two phones, and the small daily habits that bring you closer.
 
 CHECK IN, EVERY DAY
 Log your mood and social battery in a couple of taps. Your partner sees how your day is actually going, and your streak only grows when you both show up. When you want to reach out but don't know what to say, the nudge sheet opens the app you already use and suggests the line.
@@ -59,7 +66,7 @@ Your to-dos and your coach conversations are yours alone. Check-ins, the calenda
 FREE, WITH ONE SMALL OPTION
 Everything above is free, with a few clearly labelled ads and three coach questions a day. Premium removes the ads and the daily limit for $1 a month. It is per person, so your partner doesn't have to subscribe for you to have it.
 
-Me&u is for adults aged 18 and over.
+Closerly is for adults aged 18 and over.
 
 Privacy policy: https://www.meandyou.tech/privacy/
 Terms: https://www.meandyou.tech/terms/
@@ -70,6 +77,12 @@ Support: https://www.meandyou.tech/support/
 
 ## Notes
 
+- **Name.** The app was renamed from "Me&u" to Closerly after Play rejected the
+  old name under the Impersonation policy ("me&u" is another company's brand).
+  Every listing asset must show the new name and mark: the icon
+  (`store/play/icon-512.png`), the feature graphic, and any phone screenshots,
+  including ones of the intro screen, which shows the logo. Don't use "Me&u",
+  "Me & U", "Me+U" or "MeU" anywhere in the listing.
 - **Premium** is described as $1 a month per person. Play shows local prices, so
   don't repeat the figure anywhere the currency could mislead. If billing isn't
   in the first release, cut the last paragraph's second and third sentences.

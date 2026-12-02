@@ -107,7 +107,7 @@ export function useProfile() {
 
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      toast.error('Me&u needs access to your photos to set a picture.');
+      toast.error('Closerly needs access to your photos to set a picture.');
       return;
     }
 

@@ -115,7 +115,7 @@ export default function CreateHub() {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               }
               await Share.share({
-                message: `Join me on Me&u — our code is ${coupleCode}`,
+                message: `Join me on Closerly — our code is ${coupleCode}`,
               });
             }}
           />

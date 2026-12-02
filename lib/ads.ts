@@ -223,7 +223,7 @@ export function initializeAds(): Promise<boolean> {
 
     try {
       /*
-       * Brand safety, set before the first request. Me&u is an app two people
+       * Brand safety, set before the first request. Closerly is an app two people
        * share about their relationship; an adult or mature-rated ad appearing
        * under their check-in is the kind of thing that gets an app deleted.
        * `T` excludes mature content while leaving enough inventory to fill.

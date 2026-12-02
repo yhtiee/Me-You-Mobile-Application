@@ -100,7 +100,7 @@ function describe(row: NotificationRow, actorName: string): { title: string; bod
     default:
       // A newer client writing a kind this deployment has not learned yet gets a
       // dull notification rather than none. Silence would look like a bug.
-      return { title: 'Me&u', body: `${actorName} did something.` };
+      return { title: 'Closerly', body: `${actorName} did something.` };
   }
 }
 

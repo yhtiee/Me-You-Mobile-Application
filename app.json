@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Me&u",
+    "name": "Closerly",
     "slug": "meyou",
     "owner": "me-and-you-mobile-application",
-    "version": "5.0.0",
+    "version": "6.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "meyou",
@@ -15,7 +15,7 @@
     },
     "android": {
       "package": "tech.meandyou.app",
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": {
         "backgroundImage": "./assets/images/android-icon-background.png",
         "backgroundColor": "#A24B90",
@@ -35,7 +35,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Me&u uses your photos so you can set a profile picture.",
+          "photosPermission": "Closerly uses your photos so you can set a profile picture.",
           "cameraPermission": false,
           "microphonePermission": false
         }
@@ -65,7 +65,7 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "androidAppId": "ca-app-pub-8317446963642871~2885038738",
           "iosAppId": "ca-app-pub-3940256099942544~1458002511",
           "delayAppMeasurementInit": true
         }
@@ -73,7 +73,7 @@
       [
         "expo-tracking-transparency",
         {
-          "userTrackingPermission": "Me&u uses this to show ads that are more relevant to you. You can say no and still use every part of the app."
+          "userTrackingPermission": "Closerly uses this to show ads that are more relevant to you. You can say no and still use every part of the app."
         }
       ],
       "expo-image",

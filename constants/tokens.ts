@@ -1,5 +1,5 @@
 /**
- * Me&u design tokens — a direct transcription of the `tokens.json` block in the
+ * Closerly design tokens — a direct transcription of the `tokens.json` block in the
  * design system doc. Nothing here is invented: the spec says "never invent new
  * hues at implementation time", so every value below traces back to that file.
  *

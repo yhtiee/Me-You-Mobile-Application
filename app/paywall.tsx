@@ -121,7 +121,7 @@ export default function Paywall() {
         }}
       >
         <Text role="overline" color="rgba(255,255,255,0.75)">
-          Me&u Premium
+          Closerly Premium
         </Text>
         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: space.sm, minHeight: 46 }}>
           {offer === undefined ? (

@@ -10,7 +10,7 @@
  * makes that safe is in this file:
  *
  *   - `request` answers the same way whether or not the address has an
- *     account, so it can't be used to find out who uses Me&u.
+ *     account, so it can't be used to find out who uses Closerly.
  *   - Codes are stored as an HMAC, expire after 15 minutes, work once, and
  *     allow five wrong guesses before they're dead.
  *   - Requesting a new code kills the old ones, and an account can be sent at

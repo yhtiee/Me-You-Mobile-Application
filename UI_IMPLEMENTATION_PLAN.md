@@ -1,4 +1,4 @@
-# Me&u — UI Layer Implementation Plan
+# Closerly — UI Layer Implementation Plan
 
 > **Status: built.** All eleven phases are implemented. `tsc --noEmit` and `eslint` are clean,
 > and `expo export` bundles for both iOS and Android. See §9 for what changed during the build
@@ -79,7 +79,7 @@ hooks/use-theme-color.ts        components/ui/icon-symbol.ios.tsx
 
 `constants/theme.ts` gets fully rewritten. `hooks/use-color-scheme.ts` stays — it's the hook dark mode will hang off later.
 
-`app.json` needs: real `name`/`slug` ("Me&u" / "meyou"), `scheme: "meyou"`, brand splash/adaptive-icon colours (`#FBF8FA` light), and `android.softwareKeyboardLayoutMode: "resize"` for the code-entry and goal forms.
+`app.json` needs: real `name`/`slug` ("Closerly" / "meyou"), `scheme: "meyou"`, brand splash/adaptive-icon colours (`#FBF8FA` light), and `android.softwareKeyboardLayoutMode: "resize"` for the code-entry and goal forms.
 
 ---
 

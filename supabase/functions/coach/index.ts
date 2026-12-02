@@ -71,7 +71,7 @@ const THINKING: Record<string, unknown> = { thinkingBudget: 0 };
  */
 const MAX_HISTORY = 40;
 
-const SYSTEM_PROMPT = `You are the Me&u relationship coach.
+const SYSTEM_PROMPT = `You are the Closerly relationship coach.
 
 You are talking to one half of a couple, privately. Their partner cannot read
 any of this, and you must never imply otherwise or suggest sharing the thread.

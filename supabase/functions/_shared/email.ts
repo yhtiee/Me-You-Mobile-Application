@@ -19,7 +19,7 @@
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 
 /** Must be on a domain verified in Resend (meandyou.tech is). */
-const FROM = Deno.env.get('EMAIL_FROM') ?? 'Me&u <hello@meandyou.tech>';
+const FROM = Deno.env.get('EMAIL_FROM') ?? 'Closerly <hello@meandyou.tech>';
 
 /**
  * Where replies, feedback and safety reports land. Also the child safety
@@ -171,7 +171,7 @@ function divider(): string {
  */
 function layout(input: { preheader: string; body: string; footerNote?: string }): string {
   const footerNote =
-    input.footerNote ?? 'You’re receiving this because you have a Me&amp;u account.';
+    input.footerNote ?? 'You’re receiving this because you have a Closerly account.';
 
   return `<!doctype html>
 <html lang="en">
@@ -180,7 +180,7 @@ function layout(input: { preheader: string; body: string; footerNote?: string })
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
-<title>Me&amp;u</title>
+<title>Closerly</title>
 </head>
 <body style="margin:0;padding:0;background:${color.page};-webkit-text-size-adjust:100%;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(input.preheader)}${'&#8199;&#847;'.repeat(60)}</div>
@@ -191,7 +191,7 @@ function layout(input: { preheader: string; body: string; footerNote?: string })
         <tr>
           <td style="background:${color.bannerFallback};border-radius:20px 20px 0 0;overflow:hidden;line-height:0;font-size:0;">
             <a href="${SITE}" style="text-decoration:none;">
-              <img src="${BANNER_URL}" width="560" alt="Me&amp;u" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:20px 20px 0 0;font-family:${FONT};font-size:22px;font-weight:700;line-height:80px;color:${color.text};text-align:center;">
+              <img src="${BANNER_URL}" width="560" alt="Closerly" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:20px 20px 0 0;font-family:${FONT};font-size:22px;font-weight:700;line-height:80px;color:${color.text};text-align:center;">
             </a>
           </td>
         </tr>
@@ -218,19 +218,19 @@ function layout(input: { preheader: string; body: string; footerNote?: string })
 </html>`;
 }
 
-const TEXT_FOOTER = `\n\n—\nMe&u · Me&You Technologies\nSupport: ${SITE}/support/`;
+const TEXT_FOOTER = `\n\n—\nCloserly · Me&You Technologies\nSupport: ${SITE}/support/`;
 
 // ---------------------------------------------------------------------------
 // Templates
 // ---------------------------------------------------------------------------
 
 export function passwordResetCodeEmail(input: { name?: string | null; code: string; minutes: number }): Email {
-  const subject = `${input.code} is your Me&u reset code`;
+  const subject = `${input.code} is your Closerly reset code`;
   return {
     subject,
     html: layout({
       preheader: `Use it in the app within ${input.minutes} minutes.`,
-      footerNote: 'You’re receiving this because someone asked to reset the password on your Me&amp;u account.',
+      footerNote: 'You’re receiving this because someone asked to reset the password on your Closerly account.',
       body: [
         heading('Reset your password'),
         paragraph(escapeHtml(greeting(input.name))),
@@ -242,7 +242,7 @@ export function passwordResetCodeEmail(input: { name?: string | null; code: stri
       ].join(''),
     }),
     text:
-      `${greeting(input.name)}\n\nEnter this code in the Me&u app to choose a new password:\n\n${input.code}\n\n` +
+      `${greeting(input.name)}\n\nEnter this code in the Closerly app to choose a new password:\n\n${input.code}\n\n` +
       `It expires in ${input.minutes} minutes and works once.\n\n` +
       `Didn’t ask for this? Ignore this email. Your password stays the same unless the code is used.` +
       TEXT_FOOTER,
@@ -251,14 +251,14 @@ export function passwordResetCodeEmail(input: { name?: string | null; code: stri
 
 export function passwordChangedEmail(input: { name?: string | null }): Email {
   return {
-    subject: 'Your Me&u password was changed',
+    subject: 'Your Closerly password was changed',
     html: layout({
       preheader: 'If this was you, there’s nothing else to do.',
       body: [
         heading('Your password was changed'),
         paragraph(escapeHtml(greeting(input.name))),
         paragraph(
-          'The password on your Me&amp;u account was just changed, and any other phones signed in to it have been signed out.'
+          'The password on your Closerly account was just changed, and any other phones signed in to it have been signed out.'
         ),
         paragraph('If this was you, there’s nothing else to do.'),
         divider(),
@@ -268,7 +268,7 @@ export function passwordChangedEmail(input: { name?: string | null }): Email {
       ].join(''),
     }),
     text:
-      `${greeting(input.name)}\n\nThe password on your Me&u account was just changed, and any other phones signed in to it have been signed out.\n\n` +
+      `${greeting(input.name)}\n\nThe password on your Closerly account was just changed, and any other phones signed in to it have been signed out.\n\n` +
       `If this was you, there’s nothing else to do.\n\nIf it wasn’t you, reply to this email straight away and we’ll help you secure your account.` +
       TEXT_FOOTER,
   };
@@ -276,7 +276,7 @@ export function passwordChangedEmail(input: { name?: string | null }): Email {
 
 export function welcomeEmail(input: { name?: string | null }): Email {
   return {
-    subject: 'Welcome to Me&u',
+    subject: 'Welcome to Closerly',
     html: layout({
       preheader: 'One step left: link up with your partner.',
       body: [
@@ -293,7 +293,7 @@ export function welcomeEmail(input: { name?: string | null }): Email {
       ].join(''),
     }),
     text:
-      `${greeting(input.name)}\n\nYour Me&u account is ready. One step left: link up with your partner. ` +
+      `${greeting(input.name)}\n\nYour Closerly account is ready. One step left: link up with your partner. ` +
       `Create a hub in the app and send them the six-character code, or enter theirs if they’ve already made one.\n\n` +
       `After that it’s simple. Check in once a day, and your streak grows when you both show up.\n\n` +
       `Questions, ideas or something not working? Reply to this email. A real person reads it.` +
@@ -308,8 +308,8 @@ export function welcomeEmail(input: { name?: string | null }): Email {
 export function hubEndedEmail(input: { name?: string | null; endedByYou: boolean; otherName: string }): Email {
   const other = escapeHtml(input.otherName);
   const subject = input.endedByYou
-    ? 'Your Me&u hub has ended'
-    : `${input.otherName} ended your Me&u hub`;
+    ? 'Your Closerly hub has ended'
+    : `${input.otherName} ended your Closerly hub`;
   const lead = input.endedByYou
     ? `You ended your hub with ${other}.`
     : `${other} ended the hub the two of you shared.`;
@@ -343,7 +343,7 @@ export function hubEndedEmail(input: { name?: string | null; endedByYou: boolean
 
 export function accountDeletedEmail(input: { name?: string | null }): Email {
   return {
-    subject: 'Your Me&u account has been deleted',
+    subject: 'Your Closerly account has been deleted',
     html: layout({
       preheader: 'This is the last email we’ll send you.',
       footerNote: 'This is the last email we’ll send to this address.',
@@ -351,17 +351,17 @@ export function accountDeletedEmail(input: { name?: string | null }): Email {
         heading('Your account has been deleted'),
         paragraph(escapeHtml(greeting(input.name))),
         paragraph(
-          'Your Me&amp;u account and the data in it have been permanently deleted, as you asked. That includes your profile, photo, to-dos, coach conversations, and any hub nobody else was still in.'
+          'Your Closerly account and the data in it have been permanently deleted, as you asked. That includes your profile, photo, to-dos, coach conversations, and any hub nobody else was still in.'
         ),
-        paragraph('Thank you for giving Me&amp;u a try.'),
+        paragraph('Thank you for giving Closerly a try.'),
         divider(),
         small('If you didn’t ask for this, reply to this email and tell us.'),
       ].join(''),
     }),
     text:
-      `${greeting(input.name)}\n\nYour Me&u account and the data in it have been permanently deleted, as you asked. ` +
+      `${greeting(input.name)}\n\nYour Closerly account and the data in it have been permanently deleted, as you asked. ` +
       `That includes your profile, photo, to-dos, coach conversations, and any hub nobody else was still in.\n\n` +
-      `Thank you for giving Me&u a try.\n\nIf you didn’t ask for this, reply to this email and tell us.` +
+      `Thank you for giving Closerly a try.\n\nIf you didn’t ask for this, reply to this email and tell us.` +
       TEXT_FOOTER,
   };
 }
@@ -433,7 +433,7 @@ export function feedbackToTeamEmail(input: {
     subject,
     html: layout({
       preheader: input.message.slice(0, 120),
-      footerNote: 'Internal notification from the Me&amp;u feedback form.',
+      footerNote: 'Internal notification from the Closerly feedback form.',
       body: [
         heading(input.kind === 'safety' ? 'New safety report' : `New ${label.toLowerCase()} from the app`),
         input.kind === 'safety'

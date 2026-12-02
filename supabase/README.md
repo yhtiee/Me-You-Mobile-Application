@@ -1,4 +1,4 @@
-# Me&u — database schema
+# Closerly — database schema
 
 Postgres schema for Supabase. Migrations are plain SQL and can be pasted
 straight into the dashboard's SQL editor.
@@ -55,7 +55,7 @@ Resend client, one shared layout (banner from
 | `delete-account` | "Your account has been deleted" |
 
 Secrets: `RESEND_API_KEY` (required). Optional: `EMAIL_FROM` (default
-`Me&u <hello@meandyou.tech>`), `SUPPORT_INBOX` (default
+`Closerly <hello@meandyou.tech>`), `SUPPORT_INBOX` (default
 `philipelias16@gmail.com`, also the child safety contact on the website),
 `RESET_CODE_SECRET` (HMAC key for stored codes; defaults to the service role
 key). `0031_email.sql` must be applied first.
